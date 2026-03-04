@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Tâches - Test Technique</title>
+</head>
+<body>
+    <h1>Liste des Tâches</h1>
+    <p>Rechercher :</p>
+    <input 
+        type="text" 
+        id="champRecherche" 
+        placeholder="Nom ou projet..." 
+        onkeyup="filtrerLesTaches()">
+    <br><br>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Nom de la tâche</th>
+                <th>Projet</th>
+                <th>Priorité</th>
+                <th>Raison du blocage</th>
+            </tr>
+        </thead>
+        <tbody id="corpsTableau">
+            
+        </tbody>
+    </table>
+
+    <script>
+        var listeTaches = [
+            { name: "Configurer le serveur", project: "Implémentation Client A", priority: 1, block_reason: "En attente des accès" },
+            { name: "Rédiger la documentation", project: "Projet interne", priority: 3, block_reason: "Manque d'informations" },
+            { name: "Mettre à jour le schéma de données", project: "Implémentation Client B", priority: 2, block_reason: "Décision métier en attente" },
+            { name: "Tests d'intégration", project: "Implémentation Client A", priority: 2, block_reason: "Environnement non prêt" }
+        ];
+        function afficherTaches(taches) {
+            var tbody = document.getElementById("corpsTableau");
+            tbody.innerHTML = "";
+            if (taches.length === 0) {
+                tbody.innerHTML = "<tr><td colspan='4'>Aucune tâche trouvée</td></tr>";
+                return;
+            }
+            for (var i = 0; i < taches.length; i++) {
+                var t = taches[i];              
+                var ligne = "<tr>";
+                ligne += "<td>" + t.name + "</td>";
+                ligne += "<td>" + t.project + "</td>";
+                ligne += "<td>" + t.priority + "</td>";
+                ligne += "<td>" + t.block_reason + "</td>";
+                ligne += "</tr>";                
+                tbody.innerHTML += ligne;
+            }
+        }
+        function filtrerLesTaches() {
+            var recherche = document.getElementById("champRecherche").value.toLowerCase();
+            var resultats = [];
+
+            for (var i = 0; i < listeTaches.length; i++) {
+                var t = listeTaches[i];
+                
+                if (t.name.toLowerCase().includes(recherche) || 
+                    t.project.toLowerCase().includes(recherche)) {
+                    resultats.push(t);
+                }
+            }
+            afficherTaches(resultats);
+        }
+        window.onload = function() {
+            afficherTaches(listeTaches);
+        };
+    </script>
+
+</body>
+</html>
